@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AuthService {
@@ -13,7 +14,9 @@ class AuthService {
         email: email,
         password: password,
         data: {'full_name': fullName},
-        emailRedirectTo: 'https://vedamurthy1123-cpu.github.io/REVO-/callback.html',
+        emailRedirectTo: kIsWeb
+            ? '${Uri.base.origin}/callback.html'
+            : 'https://vedamurthy1123-cpu.github.io/REVO-/callback.html',
       );
       if (res.user == null) {
         return {'success': false, 'message': 'Signup failed. Try again.'};

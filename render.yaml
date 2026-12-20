@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: revo
+    runtime: static
+    rootDir: revo
+    buildCommand: |
+      if [ ! -d "/tmp/flutter" ]; then
+        git clone https://github.com/flutter/flutter.git -b stable --depth 1 /tmp/flutter
+      fi
+      /tmp/flutter/bin/flutter config --enable-web
+      /tmp/flutter/bin/flutter pub get
+      /tmp/flutter/bin/flutter build web --release
+    staticPublishPath: build/web
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
